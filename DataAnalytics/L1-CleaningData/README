@@ -1,0 +1,47 @@
+# Cafe Sales Data Cleaning
+
+## Project Overview
+
+This project focuses on cleaning and preparing a messy cafe sales dataset for further analysis. The goal is to transform raw data into a clean and reliable dataset while preserving as much valid information as possible.
+
+## Dataset
+
+- **Source:** [Cafe Sales - Dirty Data for Cleaning Training (Kaggle)](https://www.kaggle.com/datasets)
+- **Size:** 10,000 rows, 8 columns
+- **Period:** January 1, 2023 – December 31, 2023
+- **Columns:** Transaction ID, Item, Quantity, Price Per Unit, Total Spent, Payment Method, Location, Transaction Date
+
+## Tools and Libraries
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+
+## Data Quality Issues
+
+The raw dataset contained several data quality issues:
+
+- All columns were stored as `object`, including numeric and date columns.
+- Many cells contained `ERROR` or `UNKNOWN` instead of valid values.
+- Several columns contained missing values (`NaN`), particularly Payment Method and Location.
+
+## Data Cleaning Process
+
+1. **Initial exploration:** Examined the dataset and counted `ERROR`, `UNKNOWN`, and `NaN` values in each column. Since they appeared in similar amounts and there was no evidence that they represented different conditions, all were treated as missing values.
+
+2. **Missing value standardization:** Replaced `ERROR` and `UNKNOWN` entries with `NaN`.
+
+3. **Row removal:** Dropped 3 rows where Item, Quantity, and Price Per Unit were all missing, leaving 9,997 rows.
+
+4. **Data type conversion:** Converted Transaction Date to `datetime`, numeric columns to `float64`, and Item, Payment Method, and Location to `category`.
+
+5. **Missing value recovery:** Applied the following rules to recover missing values:
+   - Verified that `Quantity × Price Per Unit = Total Spent` holds for all 8,544 complete rows. Used this relationship to calculate a missing value whenever the other two values were available.
+   - Filled missing prices using the fixed price associated with each item.
+   - Filled missing item names from prices only when a price uniquely identified an item: Cookie (1.0), Tea (1.5), Coffee (2.0), and Salad (5.0). Prices of 3.0 and 4.0 were shared by multiple items, so no assumptions were made.
+
+6. **Remaining missing values:** Left values unfilled when they could not be recovered reliably:
+   - Payment Method, Location, and Transaction Date.
+   - 23 rows where two of the three
