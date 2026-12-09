@@ -1,0 +1,34 @@
+# Twitter Airline Sentiment Analysis
+
+A machine learning project that classifies tweets about US airlines as **positive, negative or neutral**.
+Part of the OIBSIP Data Analytics internship (Task 4).
+
+## Dataset
+[Twitter US Airline Sentiment](https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment) from Kaggle.
+14,640 tweets, 14,604 after removing duplicates. The data is imbalanced: 9,159 negative, 3,091 neutral, 2,354 positive.
+
+## What I did
+1.Explored the text, handling nulls and duplicates
+2.Checked class distributions
+3.Cleaned the text: lowercase, removed URLs, mentions, punctuation and stopwords.
+4. Compared two normalization methods: stemming and lemmatization.
+5. Converted text to numbers with TF-IDF (5,000 features, unigrams and bigrams).
+6. Split the data 80/20 and trained Naive Bayes and Logistic Regression.
+7. Evaluated with accuracy, precision, recall, F1 and confusion matrices.
+8. Analysed misclassified tweets.
+
+## Results (lemmatization)
+
+| Model | Accuracy | Macro F1 | Neutral recall |
+|---|---|---|---|
+| Naive Bayes | 0.732 | 0.58 | 0.26 |
+| **Logistic Regression** | **0.777** | **0.69** | **0.47** |
+
+- **Best model:** Logistic Regression with lemmatization. I chose it using macro F1, because the data is imbalanced.
+- Naive Bayes finds more negative tweets (recall 0.98 vs. 0.94), but it labels many neutral and positive tweets as negative.
+- Stemming and lemmatization gave almost the same results. I chose lemmatization because the text is easier to read.
+- 65% of the model's mistakes are neutral or positive tweets predicted as negative.
+
+## Limitations
+- Only one train/test split was used. Cross-validation would show if small differences are real.
+- The model cannot understand sarcasm or context, and it is biased towards the negative class.
