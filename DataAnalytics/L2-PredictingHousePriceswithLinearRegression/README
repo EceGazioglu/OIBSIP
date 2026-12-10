@@ -1,0 +1,102 @@
+# Predicting House Prices with Linear Regression
+
+## Project Overview
+
+This project aims to predict house sale prices using the Ames Housing dataset. It covers the main steps of a machine learning workflow, including data cleaning, exploratory data analysis, feature engineering, model development, evaluation, and prediction.
+
+The main goal is to understand which features influence house prices and evaluate the performance of different regression models.
+
+## Dataset
+
+- **Dataset:** Ames Housing Dataset
+- **Training observations:** 1,460 houses
+- **Features:** 79 explanatory variables
+- **Target variable:** SalePrice
+- **Source:** Kaggle - [House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+
+## Project Workflow
+
+### 1. Data Cleaning and Wrangling
+
+- Investigated missing values and their meanings.
+- Replaced missing values representing absent features with "None".
+- Examined inconsistent values in selected columns.
+- Removed unnecessary columns and duplicate observations.
+
+### 2. Feature Engineering
+
+- Converted MSSubClass from numeric to categorical.
+- Created HouseAge and RemodAge features.
+- Removed the original year variables after creating the new features.
+
+### 3. Exploratory Data Analysis (EDA)
+
+- Examined the target variable distribution and outliers.
+- Analyzed numerical and categorical features.
+- Investigated correlations between numerical variables.
+- Identified highly correlated features and removed redundant variables.
+
+### 4. Model Development
+
+Built a preprocessing and modeling pipeline using:
+
+- Median imputation for numerical features.
+- StandardScaler for numerical features.
+- Most frequent imputation for categorical features.
+- One-Hot Encoding for categorical features.
+- Linear Regression as the baseline model.
+
+### 5. Model Evaluation and Improvement
+
+Initially, the model achieved an R² score of 0.3776. Further investigation revealed that rare pool-related features and categories were causing unstable predictions.
+
+After removing PoolQC and PoolArea and grouping infrequent categories, the model achieved significantly better results.
+
+Additional experiments included:
+
+- Ridge Regression with GridSearchCV.
+- Lasso Regression with GridSearchCV.
+- Linear Regression with a log-transformed target variable.
+
+### 6. Model Comparison
+
+| Model | RMSE | R² |
+|---|---:|---:|
+| Linear Regression | 32,572 | 0.8617 |
+| Ridge Regression | 31,492 | 0.8707 |
+| Lasso Regression | 31,055 | 0.8743 |
+| Linear Regression (Log Target) | 28,304 | 0.8956 |
+
+The log-transformed target model achieved the best performance on the test set.
+
+### 7. Final Predictions
+
+- Cloned the best-performing pipeline.
+- Retrained the model using the full labeled dataset.
+- Generated predictions for 1,459 houses in the Kaggle test dataset.
+- Exported the predictions as `submission.csv`.
+
+## Key Findings
+
+- OverallQual and GrLivArea showed strong positive correlations with SalePrice.
+- Neighborhood indicators such as StoneBr, NoRidge, and NridgHt had some of the largest positive model coefficients.
+- Log-transforming the target improved model performance and reduced heteroskedasticity in the log-scale residual plot.
+- Ridge and Lasso provided modest improvements over the baseline model.
+
+## Limitations and Future Improvements
+
+- Model evaluation relies on a single train-test split.
+- Regularization methods were not tested with the log-transformed target.
+- Feature selection should be performed using training data only to avoid information leakage.
+- Ordinal encoding could be explored for quality-related categorical features.
+- Further hyperparameter tuning and cross-validation could improve model performance.
+
+## Tools and Libraries
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
