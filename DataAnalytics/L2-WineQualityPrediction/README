@@ -1,0 +1,43 @@
+# Wine Quality Prediction
+
+Classifying red wine as **good** or **bad** from its physicochemical properties using Random Forest, SGD and SVC.
+
+## Overview
+This project trains and compares three classification models on the red wine subset of the UCI Wine Quality dataset. The original quality scores (3–8) are binned into two classes, and the models are evaluated with a held-out test set and 5-fold cross-validation.
+
+## Dataset
+- **Source:** [UCI Machine Learning Repository, Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality) (also on Kaggle)
+- **File used:** `winequality-red.csv` (1,599 samples, 11 features, `;` separated)
+- **After removing 240 duplicate rows:** 1,359 samples
+- **Target:** `quality` binned into **bad** (3–5, 47.1%) and **good** (6–8, 52.9%)
+
+## Workflow
+1. Data loading, structure check and class distribution
+2. Duplicate removal (to avoid train/test leakage)
+3. EDA: feature distributions, boxplots (outliers kept) and correlation heatmap
+4. Class imbalance discussion and binning of the quality score (binary split chosen over 3-class and SMOTE)
+5. Stratified 80/20 train/test split, `StandardScaler` fitted on the training set only
+6. Models: Random Forest, SGD Classifier, SVC (baseline settings, `class_weight='balanced'`)
+7. Evaluation: accuracy, classification report, confusion matrix, 5-fold stratified cross-validation
+8. Random Forest feature importance and model comparison
+
+## Results
+
+| Model | Test Accuracy | Test F1 (macro) | CV Accuracy (mean ± std) |
+|---|---|---|---|
+| Random Forest | 0.768 | 0.768 | 0.753 ± 0.017 |
+| SVC | 0.761 | 0.761 | 0.736 ± 0.016 |
+| SGD | 0.669 | 0.665 | 0.688 ± 0.023 |
+
+**Recommended model: Random Forest.** It has the best scores in both evaluations, balanced errors across classes, needs no feature scaling and provides feature importances. SVC is a close second, while SGD is clearly the weakest.
+
+**Most important features (Random Forest):** `alcohol`, `sulphates`, `volatile acidity`.
+
+## Limitations
+- Red wine only; results may not transfer to white wine
+- Binning loses fine-grained information, and the 5/6 threshold is somewhat arbitrary
+- No hyperparameter tuning (all models are baselines)
+- Accuracy is about 75%, since no single feature is strongly correlated with quality
+
+## Tech Stack
+Python, pandas, numpy, scikit-learn, seaborn, matplotlib, Jupyter Notebook
