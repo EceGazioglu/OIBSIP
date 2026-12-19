@@ -1,0 +1,80 @@
+# Unveiling the Android App Market: Google Play Store Analysis
+ 
+Data Analytics project for the OIBSIP internship (Level 2, Task 4).
+ 
+Author: Ece Gazioglu
+ 
+## Overview
+ 
+This project analyses the Google Play Store ecosystem to understand what makes an app category crowded, popular or well liked. It cleans messy real-world data, explores categories, ratings, sizes, installs and prices, and runs sentiment analysis on user reviews. The goal is to turn these findings into three data-driven insights for a developer who is planning to launch a new app.
+ 
+## Data
+ 
+Source: Kaggle dataset "Google Play Store Apps" by lava18.
+ 
+| File | Rows (raw) | Description |
+|------|-----------|-------------|
+| googleplaystore.csv | 10,841 | App category, rating, reviews, size, installs, type, price, content rating, genres, last updated, versions |
+| googleplaystore_user_reviews.csv | 64,295 | App name, review text, sentiment label, polarity, subjectivity |
+ 
+After cleaning, the apps data contains 9,659 unique apps and the reviews data contains 29,692 reviews.
+ 
+## Tools
+ 
+Python, pandas, numpy, matplotlib, seaborn, plotly, VADER (vaderSentiment), kagglehub, Jupyter Notebook.
+ 
+## Workflow
+ 
+1. Data cleaning (apps and reviews)
+2. Category analysis
+3. Ratings analysis
+4. Size and installs analysis
+5. Pricing analysis
+6. Sentiment analysis with VADER, and sentiment by category
+7. Interactive visualisation with plotly
+8. Conclusion: three insights for a new-app developer
+ 
+## Data Cleaning Decisions
+ 
+- Removed one malformed row whose columns were shifted (Category value "1.9").
+- Dropped 483 fully duplicated rows.
+- Some apps appeared several times with slightly different review counts. I kept one row per app, the one with the highest review count, because review counts only grow over time and this is most likely the latest record.
+- Converted Installs (for example "10,000+") and Price (for example "$4.99") from text to numbers. Installs is a range lower bound, so it is treated as an estimate.
+- Converted Size to megabytes. "Varies with device" (1,228 apps) was set to NaN and ignored in the size analysis.
+- Kept missing Ratings (1,463 apps) without imputing them, and ignored them in rating analyses.
+- In the reviews data, dropped rows without review text and removed duplicates.
+ 
+## Key Findings
+ 
+1. **Avoid the most saturated categories unless you can stand out.** FAMILY has the most apps (1,878) but only about 3.3M installs per app and a median of 50,000. TOOLS is also crowded (829 apps, median 50,000). GAME is crowded too, but its median is 1M installs, so demand is much higher.
+2. **Look for categories with few apps, solid demand and unhappy users.** VIDEO_PLAYERS (164 apps) and PHOTOGRAPHY (281 apps) have a median of 1M installs. VIDEO_PLAYERS also has some of the lowest satisfaction (56.7% positive and 31.9% negative reviews), which may point to unmet user needs.
+3. **Plan for a free app.** 92.2% of apps are free and the median paid price is $2.99. Novelty apps such as "I Am Rich" (priced around $300 to $400) inflate revenue estimates for LIFESTYLE and FINANCE, so paid pricing should not be relied on.
+ 
+Other observations:
+ 
+- Top 3 categories hold about 38% of all apps, top 5 about 46%, top 10 about 65%.
+- Ratings are concentrated at the high end (mean 4.17, median 4.30). Average rating differs little between categories (3.98 to 4.44).
+- The 271 apps with a perfect 5.0 rating have a median of only 4 reviews, so these ratings are not reliable.
+- App size and installs have a weak-to-moderate positive relationship (Spearman correlation 0.31).
+- VADER classifies 68% of reviews as positive, 20% as negative and 12% as neutral. It agrees with the dataset label for 88% of positive reviews but only 59% of negative and 50% of neutral ones, so the positive share is probably somewhat overestimated.
+ 
+## Interactive Visual
+ 
+The notebook exports an interactive plotly bubble chart (`play_store_categories.html`):
+ 
+- x-axis: number of apps (competition)
+- y-axis: median installs per app (demand, log scale)
+- bubble size: total installs
+- color: share of positive reviews
+ 
+Categories in the upper-left area (few apps, high median installs) are the most attractive for a new app.
+ 
+## Limitations
+ 
+- The data is from 2018.
+- Installs are lower bounds (for example "1,000,000+"), so install-based figures are estimates.
+- Estimated revenue (price times installs) ignores store commission, discounts and refunds.
+- Ratings and sentiment based on few reviews are not reliable (for example COMICS has only 45 reviews).
+- VADER tends to label negative and neutral reviews as positive.
+- Results show correlation, not causation.
+ 
