@@ -1,0 +1,39 @@
+# Autocomplete and Autocorrect Data Analytics
+
+This project builds a simple **autocomplete** and **autocorrect** system from scratch and measures how well each one works. It was done as part of the OIBSIP Data Analytics internship (Task 5).
+
+## What it does
+- **Autocomplete** predicts the next word while you type. For example, after "i am going" it suggests words like "to".
+- **Autocorrect** fixes spelling mistakes. For example, "recieve" becomes "receive".
+
+## Data
+The text comes from 8 public-domain books from Project Gutenberg, loaded through NLTK. After cleaning, the corpus has about 37,000 sentences and 812,000 words. The text was cleaned by removing headings, splitting it into sentences, converting it to lowercase and removing punctuation.
+
+## How it works
+**Autocomplete.** The model counts which word follows which in the books. A bigram model looks at the last word, and a trigram model looks at the last two words. If the trigram model has no answer, it falls back to the bigram model (this is called backoff). The model learns from 80% of the sentences and is tested on the other 20%, which it has never seen.
+
+**Autocorrect.** Three methods are compared on 25 misspelled words:
+1. pyspellchecker, a ready-made library
+2. A custom corrector using Levenshtein distance
+3. A custom corrector using Damerau-Levenshtein distance
+
+The custom correctors use words from the books as their dictionary. If two candidates are equally close, the more frequent word wins.
+
+## Results
+| Task | Method | Result |
+|---|---|---|
+| Autocomplete | Bigram only | Top-1 accuracy 0.129, recall@3 0.232 |
+| Autocomplete | Trigram + backoff | Top-1 accuracy 0.141, recall@3 0.245 |
+| Autocorrect | Levenshtein | Accuracy 0.80 |
+| Autocorrect | Damerau-Levenshtein | Accuracy 0.92 |
+| Autocorrect | pyspellchecker | Accuracy 0.92 |
+
+- The trigram model is slightly better than the bigram model, but the gain is small because the corpus is small.
+- Damerau-Levenshtein is better than plain Levenshtein because it counts swapped letters (like "ie" and "ei") as one mistake instead of two.
+- Both best methods still fail on "wich" (suggesting "with" instead of "which") and "adress" (suggesting "dress" instead of "address"). When two words are equally close, word frequency alone cannot choose correctly.
+
+## Limitations
+The models look only at one or two previous words, learn from a small set of old books and ignore sentence meaning. Real keyboards such as Google Keyboard use neural language models trained on huge amounts of modern text, adapt to each user and use touch information. See the notebook for the full discussion.
+
+## Tools
+Python, pandas, NumPy, NLTK, pyspellchecker, textdistance, scikit-learn, matplotlib, seaborn, Jupyter Notebook.
