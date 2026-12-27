@@ -1,0 +1,39 @@
+# Iris Flower Classification
+
+OIBSIP Data Science Internship, Task 1
+
+## Objective
+Build a machine learning model that predicts the species of an iris flower (setosa, versicolor or virginica) from four measurements.
+
+## Dataset
+- Iris dataset from scikit-learn (`load_iris`), no download needed
+- 150 flowers, 50 per species
+- 4 numeric features: sepal length, sepal width, petal length, petal width (cm)
+- No missing values; 1 duplicate row was kept
+
+## Tools
+Python, pandas, NumPy, matplotlib, seaborn, scikit-learn, Jupyter Notebook
+
+## Steps
+1. **EDA:** shape, data types, null check, descriptive statistics, histograms, box plots, correlation heatmap, pairplot by species
+2. **Feature discussion:** which features separate the species best
+3. **Split:** stratified 80/20 train/test split (120 / 30)
+4. **Baseline:** KNN (k=3) on scaled features
+5. **Model search:** GridSearchCV (5-fold CV) over Logistic Regression, SVC and Random Forest, with scaling inside a Pipeline
+6. **Evaluation:** accuracy, confusion matrix and classification report on the test set
+
+## Key findings
+- Petal length and petal width separate the species best. Sepal width is the weakest feature.
+- Petal length and petal width are highly correlated (0.96), so they carry similar information.
+- Setosa is easy to separate. Versicolor and virginica overlap, and all model errors happen between them.
+
+## Results
+
+| Model | Test accuracy | Errors (out of 30) |
+|---|---|---|
+| Baseline KNN (k=3, not tuned) | 0.93 | 2 |
+| SVC (rbf kernel, C=0.5, gamma="scale") | 0.97 | 1 |
+
+**Best model: SVC.** It had the highest cross-validation accuracy (0.983) on the training data and also did best on the test set.
+
+**Limitations:** The test set has only 30 samples, so one flower changes accuracy by 3.3 points. The KNN baseline was not tuned. Iris is an easy dataset, so the top models score very close to each other.
